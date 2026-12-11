@@ -106,11 +106,11 @@
         <div class="header">
             <div class="logo">voar</div>
             <h1>Privacy Policy</h1>
-            <p class="last-updated">Last Updated: December 11, 2026</p>
+            <p class="last-updated">Last Updated: December 12, 2026</p>
         </div>
 
         <h2>Summary in plain English</h2>
-        <p>voar is a fitness and nutrition coaching app. Everything you enter (your profile, food logs, weight, activity, check-ins, optional cycle and symptom notes, and progress photos) is stored <strong>only on your iPhone</strong>. voar has no account system and no servers that store your data. We don't sell your data, use it for advertising, or track you across other apps. The one exception is the optional voar Coach chat: only if you agree, your question and a short summary of your plan are sent to answer it (details below).</p>
+        <p>voar is a fitness and nutrition coaching app. Everything you enter (your profile, food logs, weight, activity, check-ins, optional cycle and symptom notes, and progress photos) is stored <strong>only on your iPhone</strong>. voar has no account system and no servers that store your data. We don't sell your data, use it for advertising, or track you across other apps. The exceptions are things you choose to send: the optional voar Coach (only if you agree, your question and a short summary of your plan are sent to answer it), a meal photo you send to the coach, and a note you send with "Tell Krishna" (details below).</p>
 
         <h2>Information you provide</h2>
         <ul>
@@ -129,12 +129,19 @@
         <p>On your device only, to calculate your targets (Mifflin-St Jeor BMR and TDEE), learn your baseline from your logs, run your weekly check-in, calculate your Rhythm score, understand your cycle phase if you added it, decide whether to hold or adjust your plan, and write your weekly review. These calculations happen on your iPhone.</p>
 
         <h2>Camera and photo library</h2>
-        <p>voar asks for camera or photo-library access only when you add a progress photo. Photos are not uploaded anywhere.</p>
+        <p>voar asks for camera or photo-library access only when you add a progress photo or profile photo, send a meal photo to your coach, or attach a screenshot to a note. Progress and profile photos are never uploaded. A meal photo is sent only when you send it (see voar Coach below), and a screenshot only when you attach it to a note.</p>
+
+        <h2>Microphone and speech recognition</h2>
+        <p>When you hold the orb to talk to your coach, voar asks for microphone and speech-recognition access. Your voice is turned into text by Apple's speech recognition, on your iPhone where the device supports it (otherwise Apple processes it under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>). voar never records or uploads audio; only the text of your question is sent, like a typed question. Replies read aloud use your iPhone's built-in voices.</p>
 
         <h2>Third-party services</h2>
         <p><strong>Open Food Facts:</strong> when you search for a food or look up a barcode, the search term or barcode number is sent to the Open Food Facts database to return nutrition information. No personal information is sent with it. See <a href="https://world.openfoodfacts.org/privacy">their privacy policy</a>.</p>
-        <p><strong>voar Coach (optional AI chat):</strong> the coach chat is off until you tap "Agree and start". When you ask a question, voar sends it, together with your recent chat on this iPhone and a short summary of your plan, through voar's coach server (hosted by Supabase) to Anthropic, whose Claude model writes the answer. The summary includes your sex, age, height, goal and activity level, your calorie and macro targets, the foods and totals you logged today, workouts, water, your weekly averages and recent weigh-ins, and steps and sleep you entered yourself. It never includes your name, photos, body measurements, cycle or symptom data, or anything read from Apple Health.</p>
+        <p><strong>voar Coach (optional AI chat):</strong> the coach chat is off until you tap "Agree and start". When you ask a question, voar sends it, together with your recent chat on this iPhone and a short summary of your plan, through voar's coach server (hosted by Supabase) to Anthropic, whose Claude model writes the answer. The summary includes your sex, age, height, goal and activity level, whether Support mode is on, your calorie and macro targets, the foods and totals you logged today, workouts, water, your weekly averages and recent weigh-ins, and steps and sleep you entered yourself. It never includes your name, progress or profile photos, body measurements, cycle or symptom data, or anything read from Apple Health.</p>
+        <p><strong>Meal photos:</strong> if you send a meal photo to the coach, the photo (resized on your iPhone) and the same short plan summary are sent the same way, so Claude can estimate the foods and macros for you to confirm. The photo is used only for that request: voar's server doesn't store it, and the app doesn't keep it. Only the foods you choose to log are saved, on your iPhone.</p>
+        <p><strong>What your coach remembers:</strong> the coach may keep short notes from your chats (for example, an upcoming race or foods you enjoy) so it can follow up. These notes are stored on your iPhone, sent along with your questions, and never include medical, mental-health, pregnancy or cycle information. You can see and delete each note in the chat's ••• menu under "What your coach remembers". Once a day, and after a weekly check-in, the coach may write a short note for your Today screen using the same summary.</p>
         <p>voar's server does not store your messages. It keeps only a random ID created by the app, when you first used the coach, and how many questions were asked each day, to run the 7-day free trial and daily limits. Anthropic processes the request to return an answer, does not use it to train its models, and keeps it only briefly under <a href="https://www.anthropic.com/legal/commercial-terms">its commercial terms</a> and <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>. Your chat history is stored on your iPhone. You can clear it or turn the coach off any time from the ••• menu in the chat.</p>
+        <p><strong>"Tell Krishna" (feedback):</strong> if you send a note from Profile or the coach menu, voar sends your message, the screenshot you attach (if any), the app version and the app's random ID to voar's server (Supabase), where it is stored so the founder can read it. Nothing else is attached. To have a note deleted, email us with roughly when you sent it.</p>
+        <p><strong>voar Pro (in-app purchase):</strong> purchases are handled by Apple; voar never sees your payment details or Apple ID. To unlock Pro on the coach, the app sends Apple's signed record of your purchase (product, dates and a transaction number) with coach requests. voar's server checks it and does not store it.</p>
 
         <h2>Health information disclaimer</h2>
         <p>voar provides general wellness information based on standard formulas and your own data. It is not a medical device and does not diagnose, treat or prevent any condition. Talk to a qualified healthcare professional before changing your diet or exercise, especially if you are pregnant, breastfeeding, have a medical condition, or have a history of disordered eating.</p>
@@ -143,14 +150,15 @@
         <ul>
             <li><strong>See your data:</strong> everything voar stores is visible in the app.</li>
             <li><strong>Delete your data:</strong> use Profile → Clear All Data, delete individual photos, or delete the app to remove everything.</li>
-            <li><strong>Coach chat:</strong> in the chat, tap ••• to clear your chat or turn off coach data sharing.</li>
+            <li><strong>Coach chat:</strong> in the chat, tap ••• to clear your chat, delete what your coach remembers, or turn off coach data sharing (this also removes the chat and the notes from your iPhone).</li>
+            <li><strong>Voice:</strong> you can turn off microphone or speech recognition for voar in iPhone Settings at any time; typing always works.</li>
         </ul>
 
         <h2>Age requirement</h2>
         <p>voar is for adults aged 18 and over. We do not knowingly collect information from anyone under 18.</p>
 
         <h2>Security</h2>
-        <p>Your data stays in voar's private storage on your device, protected by iOS. Requests to Open Food Facts and the voar Coach use encrypted HTTPS connections. voar has no accounts and keeps no copy of your logs or messages on a server.</p>
+        <p>Your data stays in voar's private storage on your device, protected by iOS. Requests to Open Food Facts and the voar Coach use encrypted HTTPS connections. voar has no accounts and keeps no copy of your logs, messages or meal photos on a server; only feedback notes you send are kept.</p>
 
         <h2>Changes</h2>
         <p>We will post any changes here and update the date above. Significant changes will also be shown in the app.</p>
