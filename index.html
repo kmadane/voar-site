@@ -1,19 +1,338 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>voar: your personal body coach</title>
+<meta name="description" content="voar is a personal body coach for iPhone. It estimates your daily energy needs from your real logs, sets a plan you can hit, and checks in with you every week. Find your rhythm.">
+<meta name="theme-color" content="#0F1E3D">
+<link rel="canonical" href="https://getvoar.com/">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-itunes-app" content="app-id=6759077954">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="voar">
+<meta property="og:title" content="voar: your personal body coach">
+<meta property="og:description" content="Every fitness app measures you. voar believes in you.">
+<meta property="og:url" content="https://getvoar.com/">
+<meta property="og:image" content="https://getvoar.com/img/icon-512.jpg">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F1E3D;color:#F7F9FC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:center;padding:24px}
-  h1{font-size:56px;margin:0;letter-spacing:-2px} .tag{color:#BFD9F2;font-size:18px;margin:12px 0 32px}
-  a{color:#FF7A59;text-decoration:none;font-weight:600;margin:0 12px}
+@font-face{font-family:'Manrope';src:url('fonts/manrope.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
+:root{
+  --navy:#0F1E3D;--navy-2:#16294F;--navy-3:#1E3561;
+  --dawn:#BFD9F2;--peach:#FFC2A6;--coral:#FF7A59;--coral-ink:#C4492A;
+  --cloud:#F7F9FC;--mist:#A9BAD3;
+  --dawn-to-coral:linear-gradient(100deg,#BFD9F2 0%,#FFC2A6 52%,#FF7A59 100%);
+  --radius:22px;--max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{font-family:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--navy);color:var(--cloud);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--cloud);color:var(--navy);padding:8px 14px;border-radius:8px;z-index:10}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px;border-radius:6px}
+
+/* Nav */
+header.nav{position:sticky;top:0;z-index:5;background:rgba(15,30,61,.82);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid rgba(191,217,242,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.5px;text-decoration:none}
+.nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+.nav ul a{text-decoration:none;color:var(--mist);font-weight:600;font-size:15px}
+.nav ul a:hover{color:var(--cloud)}
+@media (max-width:720px){.nav .hide-sm{display:none}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;border-radius:999px;padding:15px 26px;font-size:16px;transition:transform .2s ease,box-shadow .2s ease}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:0 10px 30px -10px rgba(255,122,89,.7)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(255,122,89,.8)}
+.btn-ghost{color:var(--cloud);border:1px solid rgba(191,217,242,.28)}
+.btn-ghost:hover{border-color:var(--dawn)}
+.btn-sm{padding:9px 18px;font-size:14px}
+.btn small{display:block;font-size:11px;font-weight:600;opacity:.85;line-height:1.1}
+.btn span.two{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+
+/* Hero */
+.hero{position:relative;padding:88px 0 96px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -20% -55% -20%;height:110%;background:radial-gradient(ellipse at 50% 100%,rgba(255,122,89,.34) 0%,rgba(255,194,166,.16) 30%,rgba(191,217,242,.06) 55%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dawn);margin-bottom:22px}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+h1 .glow{background:var(--dawn-to-coral);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--mist);max-width:540px;margin:24px 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.note{margin-top:18px;font-size:14px;color:var(--mist)}
+
+.phone{position:relative;width:100%;max-width:300px;margin:0 auto;border-radius:44px;padding:10px;background:linear-gradient(160deg,#2A4170,#0B1630);box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(191,217,242,.12) inset}
+.phone img{border-radius:35px;width:100%;height:auto;aspect-ratio:572/1240}
+.hero .phone{transform:rotate(2deg)}
+.hero .orb-behind{position:absolute;width:420px;height:420px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,122,89,.35),rgba(191,217,242,.08) 55%,transparent 70%);filter:blur(10px);z-index:-1}
+.hero .visual{position:relative;z-index:0}
+
+/* Sections */
+section{padding:96px 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:14px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.03em;font-weight:800;max-width:720px}
+.sub{color:var(--mist);font-size:18px;max-width:620px;margin-top:16px}
+
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.card{background:linear-gradient(180deg,var(--navy-2),rgba(22,41,79,.55));border:1px solid rgba(191,217,242,.1);border-radius:var(--radius);padding:28px 24px}
+.card h3{font-size:19px;letter-spacing:-.01em;margin:18px 0 8px;font-weight:700}
+.card p{color:var(--mist);font-size:15.5px}
+.icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,122,89,.12);color:var(--coral)}
+.tag{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--peach);border:1px solid rgba(255,194,166,.35);padding:3px 10px;border-radius:999px}
+
+/* Screens */
+.screens{background:linear-gradient(180deg,var(--navy) 0%,#132649 100%)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:56px;align-items:start}
+.shots figure .phone{max-width:270px}
+.shots figure:nth-child(2){margin-top:40px}
+figcaption{text-align:center;margin-top:22px;color:var(--mist);font-size:15px;max-width:270px;margin-left:auto;margin-right:auto}
+figcaption strong{display:block;color:var(--cloud);font-size:17px;margin-bottom:2px}
+
+/* Rhythm band */
+.bands{display:flex;margin-top:40px;border-radius:999px;overflow:hidden;height:14px;background:var(--dawn-to-coral)}
+.band-labels{display:grid;grid-template-columns:40fr 20fr 20fr 21fr;margin-top:14px;font-size:14px;color:var(--mist)}
+.band-labels b{display:block;color:var(--cloud);font-weight:700;font-size:15px}
+
+/* Coach */
+.coach .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.orb-stage{position:relative;aspect-ratio:1;max-width:420px;margin:0 auto;width:100%;display:grid;place-items:center}
+.orb{width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FFE3D6 0%,#FFB08F 22%,#FF7A59 52%,#C4492A 100%);box-shadow:0 0 80px 10px rgba(255,122,89,.45),0 0 160px 40px rgba(255,122,89,.15);animation:breathe 6s ease-in-out infinite}
+.ring{position:absolute;inset:14%;border-radius:50%;border:1px solid rgba(255,194,166,.25);animation:ring 6s ease-in-out infinite}
+.ring.r2{inset:4%;border-color:rgba(191,217,242,.14);animation-delay:1.2s}
+@keyframes breathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.04)}}
+@keyframes ring{0%,100%{transform:scale(.96);opacity:.5}50%{transform:scale(1.03);opacity:1}}
+.list{list-style:none;margin-top:30px;display:grid;gap:18px}
+.list li{display:flex;gap:14px;align-items:flex-start;font-size:17px;color:var(--mist)}
+.list li strong{color:var(--cloud)}
+.dot{flex:0 0 10px;height:10px;border-radius:50%;background:var(--dawn-to-coral);margin-top:9px}
+
+/* Private */
+.private .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.private a.more{color:var(--peach);font-weight:700;text-decoration:none}
+.private a.more:hover{text-decoration:underline}
+
+/* Founder */
+.founder{text-align:center}
+.founder blockquote{font-size:clamp(22px,3vw,30px);line-height:1.35;letter-spacing:-.02em;font-weight:600;max-width:820px;margin:0 auto}
+.founder .who{max-width:640px;margin:22px auto 0;color:var(--mist);font-size:16px}
+.founder .who b{color:var(--cloud)}
+
+/* Final CTA */
+.final{position:relative;overflow:hidden;text-align:center}
+.final::before{content:"";position:absolute;inset:30% -20% -60%;background:radial-gradient(ellipse at 50% 100%,rgba(255,122,89,.32),rgba(191,217,242,.06) 50%,transparent 70%);pointer-events:none}
+.final .wrap{position:relative}
+.final h2{margin:0 auto}
+.final .cta{justify-content:center;margin-top:34px}
+
+footer{border-top:1px solid rgba(191,217,242,.1);padding:40px 0 56px;font-size:14px;color:var(--mist)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:22px}
+footer a{color:var(--mist);text-decoration:none}
+footer a:hover{color:var(--cloud);text-decoration:underline}
+.fine{width:100%;font-size:13px;color:#8597B3;margin-top:6px}
+
+@media (max-width:960px){
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .coach .wrap{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .hero{padding:56px 0 72px}
+  .hero .wrap{grid-template-columns:1fr;gap:48px}
+  .hero .phone{max-width:260px}
+  section{padding:72px 0}
+  .shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin:44px -24px 0;padding:0 24px 12px;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shots figure{flex:0 0 72%;scroll-snap-align:center}
+  .shots figure:nth-child(2){margin-top:0}
+  .private .grid3{grid-template-columns:1fr}
+  .band-labels{grid-template-columns:1fr 1fr;row-gap:14px}
+  .bands{display:none}
+}
+@media (max-width:520px){
+  .wrap{padding:0 20px}
+  .shots{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+  .pillars{grid-template-columns:1fr}
+  .cta .btn{width:100%;justify-content:center}
+}
 </style>
 </head>
 <body>
-<main>
-  <h1>voar</h1>
-  <p class="tag">Find your rhythm. Rise to your fullest potential.<br>We believe you fly.</p>
-  <p><a href="support.html">Support</a><a href="privacy.html">Privacy</a></p>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="voar home">
+      <svg width="28" height="18" viewBox="0 0 64 40" fill="none" aria-hidden="true"><path d="M4 10 C 14 12, 24 22, 30 34 C 38 20, 48 9, 60 4" stroke="#FF7A59" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>voar
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="hide-sm"><a href="#how">How it works</a></li>
+        <li class="hide-sm"><a href="#coach">The coach</a></li>
+        <li class="hide-sm"><a href="support.html">Support</a></li>
+        <li><a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6759077954" style="color:#fff">Get voar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Your personal body coach</span>
+        <h1 id="hero-title">Every fitness app measures you. <span class="glow">voar believes in&nbsp;you.</span></h1>
+        <p class="lede">voar estimates your daily energy needs from your first week of logs, sets a plan you can hit, and checks in with you every week like a good coach. Find your rhythm, and rise with it.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6759077954">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Get voar on the App Store
+          </a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="note">For iPhone. No account needed.</p>
+      </div>
+      <div class="visual">
+        <div class="orb-behind" aria-hidden="true"></div>
+        <div class="phone">
+          <img src="img/today.jpg" width="572" height="1240" alt="voar Today screen: a Rhythm score of 100 marked In rhythm, a glowing wave, a 2-minute Breathe button and five daily rings for fuel, protein, move, water and sleep." fetchpriority="high">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="kicker">What voar does</p>
+      <h2 id="how-title">A coach in your pocket that learns you, plans with you and cheers you on.</h2>
+      <p class="sub">Four things work together, every day, so progress feels steady and yours.</p>
+      <div class="pillars">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 11 L14 15 L20 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6h5v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>A plan made for you</h3>
+          <p>Log your food and weight for a week. voar estimates your daily energy needs from them and sets calorie and protein targets you can actually hit.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M2 13c2.5 0 3-5 5.5-5S10 16 12.5 16 15 8 17.5 8 20 13 22 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+          <h3>Your Rhythm score</h3>
+          <p>One daily number for how well you fuelled, moved, hydrated and rested. Watch it rise as you find your rhythm.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="2.2"/><path d="M8 3v4M16 3v4M8 13l3 3 5-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Weekly check-ins</h3>
+          <p>Every week voar reviews your averages, tells you what went well, and holds or adjusts your plan, the way a good coach would.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="currentColor"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" opacity=".5"/></svg></div>
+          <h3>The living coach</h3>
+          <p>Talk to the voar orb or show it your plate. It knows your plan, remembers what matters to you and writes you a note each morning.</p>
+          <span class="tag">Coming in voar 2.1</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="screens" aria-labelledby="screens-title">
+    <div class="wrap">
+      <p class="kicker">Inside the app</p>
+      <h2 id="screens-title">Calm screens. Clear next steps.</h2>
+      <div class="shots" tabindex="0" aria-label="App screens, scroll sideways for more">
+        <figure>
+          <div class="phone"><img src="img/breathe.jpg" width="572" height="1240" loading="lazy" alt="Breathe screen: a soft coral light and the words Breathe in, with a two-minute timer."></div>
+          <figcaption><strong>Breathe</strong>Two calm minutes whenever you want to reset.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="img/checkin.jpg" width="572" height="1240" loading="lazy" alt="Coach screen showing the week's calorie, protein, carb and fat ranges and a Start check-in button."></div>
+          <figcaption><strong>Your week</strong>Your ranges and how the week is going, at a glance.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="img/review.jpg" width="572" height="1240" loading="lazy" alt="Weekly check-in review listing what went well, the week's averages and the plan for next week."></div>
+          <figcaption><strong>The check-in</strong>What went well, and one focus for the week ahead.</figcaption>
+        </figure>
+      </div>
+
+      <div style="margin-top:96px">
+        <p class="kicker">The Rhythm score · new in voar 2.1</p>
+        <h2>From Building to In rhythm.</h2>
+        <p class="sub">Rhythm reads out of 100 and celebrates showing up: fuelling, moving, hydrating and resting. Every band is a step up.</p>
+        <div class="bands" aria-hidden="true"></div>
+        <div class="band-labels">
+          <div><b>Building</b>0–39</div>
+          <div><b>Warming up</b>40–59</div>
+          <div><b>Finding your rhythm</b>60–79</div>
+          <div><b>In rhythm</b>80–100</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coach" class="coach" aria-labelledby="coach-title">
+    <div class="wrap">
+      <div class="orb-stage" aria-hidden="true">
+        <div class="ring r2"></div><div class="ring"></div><div class="orb"></div>
+      </div>
+      <div>
+        <p class="kicker">Coming in voar 2.1</p>
+        <h2 id="coach-title">Meet your living coach.</h2>
+        <p class="sub">voar's AI coach lives in the orb, and it breathes with you. Tap it and talk, or type. It answers with your own plan in mind.</p>
+        <ul class="list">
+          <li><span class="dot"></span><span><strong>Show it your plate.</strong> Snap a meal, check the estimate, log it in one tap.</span></li>
+          <li><span class="dot"></span><span><strong>It remembers what matters.</strong> Your race, your schedule, the foods you love. You can see and delete every note.</span></li>
+          <li><span class="dot"></span><span><strong>A note each morning.</strong> A few warm words on Today to start the day well.</span></li>
+          <li><span class="dot"></span><span><strong>You're in control.</strong> The coach stays off until you say yes.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="private" aria-labelledby="private-title">
+    <div class="wrap">
+      <p class="kicker">Private by design</p>
+      <h2 id="private-title">Your progress lives on your iPhone.</h2>
+      <div class="grid3">
+        <div class="card"><h3 style="margin-top:0">No account</h3><p>Open voar and start. There's no sign-up and no password to remember.</p></div>
+        <div class="card"><h3 style="margin-top:0">Stored on your iPhone</h3><p>Your logs, cycle notes and progress photos stay on your device. When you turn on the coach, it sends only what it needs to answer.</p></div>
+        <div class="card"><h3 style="margin-top:0">Your choice, always</h3><p>Delete everything on your iPhone from Profile in one step. Email us to clear the little we keep on our server.</p></div>
+      </div>
+      <p class="sub"><a class="more" href="privacy.html">Read the privacy policy →</a></p>
+    </div>
+  </section>
+
+  <section class="founder" aria-labelledby="founder-title">
+    <div class="wrap">
+      <p class="kicker">Who makes voar</p>
+      <h2 id="founder-title" style="margin:0 auto">An independent app, built by its founder.</h2>
+      <p class="who">voar is founded and built by <b>Krishna Madane</b>. It first came to the App Store in February 2026, and its updates are shaped by notes from the people who use it.</p>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-title">
+    <div class="wrap">
+      <h2 id="final-title">Find your rhythm. <span style="background:var(--dawn-to-coral);-webkit-background-clip:text;background-clip:text;color:transparent">We believe you fly.</span></h2>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6759077954">Get voar on the App Store</a>
+        <a class="btn btn-ghost" href="mailto:hello@getvoar.com">hello@getvoar.com</a>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="voar home"><svg width="24" height="15" viewBox="0 0 64 40" fill="none" aria-hidden="true"><path d="M4 10 C 14 12, 24 22, 30 34 C 38 20, 48 9, 60 4" stroke="#FF7A59" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>voar</a>
+    <nav aria-label="Footer">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@getvoar.com">hello@getvoar.com</a>
+      <a href="https://apps.apple.com/app/id6759077954">App Store</a>
+    </nav>
+    <p class="fine">voar is for general wellness and fitness. It doesn't diagnose or treat any condition and isn't a substitute for advice from a doctor or dietitian. © 2026 voar. App Store is a service mark of Apple Inc.</p>
+  </div>
+</footer>
 </body>
 </html>
