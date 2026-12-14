@@ -99,6 +99,12 @@
             color: #C4492A;
         }
       .faq{margin:18px 0}.faq-q{font-weight:700;color:#111;margin-bottom:4px}
+      .tbl{overflow-x:auto;margin-bottom:15px}
+      table{border-collapse:collapse;width:100%;font-size:15px}
+      th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #E3E9F2}
+      th{color:#0F1E3D;font-weight:700;background:#EEF3F9}
+      .site-footer{margin-top:48px;padding-top:20px;border-top:1px solid #E3E9F2;font-size:14px;color:#666;text-align:center}
+      .site-footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-bottom:10px}
     </style>
 </head>
 <body>
@@ -106,68 +112,117 @@
         <div class="header">
             <div class="logo">voar</div>
             <h1>Privacy Policy</h1>
-            <p class="last-updated">Last Updated: December 14, 2026</p>
+            <p class="last-updated">Last updated: December 14, 2026</p>
         </div>
 
-        <h2>Summary in plain English</h2>
-        <p>voar is a fitness and nutrition coaching app. Everything you enter (your profile, food logs, weight, activity, check-ins, optional cycle and symptom notes, and progress photos) is stored <strong>only on your iPhone</strong>. voar has no accounts. voar's server keeps only a random app ID, when you first used the coach, daily question counts, feedback notes you choose to send and, only if you tick "Save my setup", a few setup basics (see Your setup). We don't sell your data, use it for advertising, or track you across other apps. The exceptions are things you choose to send: your setup basics if you tick that box, the optional voar Coach (only if you agree, your question, your recent chat and a short summary of your profile and logs are sent to answer it), a meal photo you send to the coach, and a note you send with "Send feedback" (details below).</p>
+        <div class="summary">
+            <p><strong>The short version.</strong> voar is a wellness app for food, movement, sleep and weekly check-ins. What you log lives on your iPhone. voar has no accounts, no ads and no tracking. Data leaves your iPhone only when you choose: when you use the voar coach, tick "Save my setup with voar", send feedback, or search for a food. You can erase everything with Profile → Delete all my data.</p>
+            <p style="margin-bottom:0">Health details have their own page: <a href="health-data.html">Health Data Policy</a>.</p>
+        </div>
 
-        <h2>Information you provide</h2>
+        <h2>What stays on your iPhone</h2>
+        <p>These are saved in voar's private storage on your iPhone. They are not sent to us.</p>
         <ul>
-            <li><strong>Profile:</strong> name, age, sex, height, weight, goal, activity level, and answers to safety questions (for example, pregnancy or eating-disorder history). These are used only to set safe targets.</li>
-            <li><strong>Nutrition:</strong> foods, meals and the calories and macronutrients you log.</li>
-            <li><strong>Body and activity:</strong> weigh-ins, waist measurements, steps, water, sleep and workouts you log.</li>
-            <li><strong>Weekly check-ins:</strong> your hunger, energy and stress ratings, optional menstrual-cycle phase, and the coach review voar generates.</li>
-            <li><strong>Rhythm:</strong> your daily Rhythm score is calculated on your iPhone from what you log. Energy check-ins and Breathe sessions you choose to do are kept on your device.</li>
-            <li><strong>Body measurements and profile photo (optional):</strong> waist, hips, chest, arm and thigh measurements you enter, and a profile photo you choose, are stored only on your iPhone.</li>
-            <li><strong>Apple Health (optional):</strong> if you turn on Apple Health in your Profile, voar <em>reads</em> your step count and sleep hours from Apple Health to fill in your day. voar never writes to Apple Health, never sends Health data off your iPhone, and never uses it for advertising or shares it with anyone. You can turn it off in voar or in the Health app (Sharing → Apps → voar) at any time.</li>
-            <li><strong>Cycle and symptoms (optional, women only):</strong> if you choose to add your cycle, voar stores your period start dates, usual cycle length, whether you use hormonal birth control, and any symptoms you tap (for example cramps or bloating). This stays only on your iPhone, is never sent to us or anyone else. You can undo or remove any period date you logged, and Profile → Delete all my data erases all of it.</li>
-            <li><strong>Progress photos:</strong> photos you take or choose. They are resized and stored privately inside the app on your device.</li>
+            <li><strong>Profile:</strong> your name, age, sex, height, weight, goal, activity level, and your answers to the setup safety questions (for example pregnancy or a history of disordered eating).</li>
+            <li><strong>Food:</strong> the meals and foods you log, with their calories and macros.</li>
+            <li><strong>Body and activity:</strong> weigh-ins, body measurements, steps, water, sleep and workouts.</li>
+            <li><strong>Weekly check-ins:</strong> your hunger, energy and stress ratings and your weekly review.</li>
+            <li><strong>Rhythm:</strong> your daily Rhythm, energy check-ins and Breathe sessions.</li>
+            <li><strong>Cycle and symptoms (optional):</strong> period dates, usual cycle length, hormonal birth control use and symptoms you tap.</li>
+            <li><strong>Photos:</strong> your progress photos and profile photo.</li>
+            <li><strong>Coach chat:</strong> your chat with voar and the short notes under "What voar remembers".</li>
         </ul>
+        <p>Some of these are shared with the coach when you use it. The coach section below says exactly which.</p>
 
-        <h2>How voar uses your information</h2>
-        <p>On your device only, to set your targets, run your weekly check-in, show your Rhythm, understand your cycle phase if you added it, and write your weekly review. These calculations happen on your iPhone.</p>
+        <h2>Apple Health (optional)</h2>
+        <p>If you turn on Apple Health in Profile, voar reads your steps and sleep to fill in your day. voar only reads. It never writes to Apple Health.</p>
+        <p>Steps and sleep from Apple Health stay on your iPhone. They are never sent to voar's server, to the coach, or to anyone else, and they are never used for advertising. Turn it off any time in Profile, or in the Health app under Sharing → Apps → voar.</p>
 
-        <h2>Camera and photo library</h2>
-        <p>voar asks for camera or photo-library access only when you add a progress photo or profile photo, send a meal photo to your coach, or attach a screenshot to a note. Progress and profile photos are never uploaded. A meal photo is sent only when you send it (see voar Coach below), and a screenshot only when you attach it to a note.</p>
+        <h2>The voar coach (optional)</h2>
+        <p>The coach is off until you tap "Agree and start" on the "Meet voar." screen. After that, when you ask a question, voar sends these through voar's coach server to our AI service provider, which writes the answer:</p>
+        <ul>
+            <li><strong>Your question</strong>, exactly as you typed or spoke it.</li>
+            <li><strong>Your recent chat:</strong> up to the last 12 messages on this iPhone.</li>
+            <li><strong>Your coach notes:</strong> the short notes under "What voar remembers".</li>
+            <li><strong>A short summary of your profile and logs:</strong> sex, age, height, goal, activity level, whether Support mode is on, your daily targets, where you are in your plan, today's foods and totals, water, workouts, your weekly averages, recent weigh-ins, your Rhythm, the day and time, and steps and sleep you typed in yourself.</li>
+        </ul>
+        <p><strong>Not sent:</strong> your name, progress and profile photos, body measurements, cycle and symptom data, your check-in ratings, and anything read from Apple Health. Days filled from Apple Health leave out steps, sleep and Rhythm. For Support mode, voar sends only that it is on, never why.</p>
+        <p>The coach reads what you write. If you type personal details into a question, they are sent as part of it.</p>
+        <p><strong>Meal photos.</strong> When you send a meal photo, the photo (resized on your iPhone), any words you add and the same summary are sent the same way, so the coach can suggest foods for you to confirm. The photo is used for that one request. voar's server does not store it and the app does not keep it. Only the foods you choose to log are saved, on your iPhone.</p>
+        <p><strong>Voice.</strong> When you tap the orb to talk, Apple's speech recognition turns your words into text, on your iPhone when your device supports it. Otherwise Apple processes it under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. voar never records or uploads audio. Only the text is sent, like a typed question. Replies read aloud use your iPhone's built-in voice.</p>
+        <p><strong>What voar remembers.</strong> The coach may keep short notes from your chats, such as an upcoming race or foods you enjoy, so it can follow up. They are stored on your iPhone and sent with your questions. voar is built to leave health conditions, medicines, injuries, mental health, pregnancy and cycle details out of these notes. See or delete each note in the chat's ••• menu under "What voar remembers".</p>
+        <p><strong>A note on your Today screen.</strong> While the coach is on, voar may ask for one short note a day, and one after a weekly check-in. It uses the same summary and coach notes.</p>
+        <p><strong>What happens to it.</strong> voar's server passes each request along and does not store your messages, replies or photos. Our AI service provider works for us under contract. It uses your request only to write the answer, does not use it to train its models, and keeps it only for a limited time for safety checks.</p>
+        <p><strong>What voar's server keeps for the coach:</strong> a random app ID made by the app, the date you first used the coach, and how many questions you have asked. We use these to run your free week and daily limits. If you tap "Keep voar coaching me", we save that tap with your app ID.</p>
+        <p><strong>Turning it off.</strong> In the chat, tap ••• for "Clear chat" or "Turn off voar's data sharing". Turning off sharing stops the coach and removes your chat and coach notes from your iPhone.</p>
 
-        <h2>Microphone and speech recognition</h2>
-        <p>When you tap the orb to talk to your coach, voar asks for microphone and speech-recognition access. Your voice is turned into text by Apple's speech recognition, on your iPhone where the device supports it (otherwise Apple processes it under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>). voar never records or uploads audio; only the text of your question is sent, like a typed question.</p>
+        <h2 id="health">Save my setup (optional)</h2>
+        <p>The <a href="health-data.html">Health Data Policy</a> covers this in full.</p>
+        <p>"Save my setup with voar" is a separate box on the "Meet voar." screen. It starts unticked. If you tick it, the app sends these to voar's server: your age range (never your birth date), sex, main goal, activity level, wearable brand if you added one, how you heard about voar if you answered, the app version, and the country from your iPhone's language and region setting. They are stored with the app's random ID, not your name, an email or your Apple ID.</p>
+        <p>We use them to personalise your coaching and to improve voar. Your name, weight, height, food logs, cycle data, Support mode and messages are never part of it.</p>
+        <p>The coach works the same either way. To stop, turn off "Save my setup with voar" in Profile. That deletes what voar's server keeps for your app ID: your setup, your coach counts and any feedback notes. "Turn off voar's data sharing" in the chat turns it off too.</p>
 
-        <h2>Third-party services</h2>
-        <p><strong>Open Food Facts:</strong> when you search for a food or look up a barcode, the search term or barcode number is sent to the Open Food Facts database to return nutrition information. No personal information is sent with it. See <a href="https://world.openfoodfacts.org/privacy">their privacy policy</a>.</p>
-        <p><strong>voar Coach (optional AI chat):</strong> the coach chat is off until you tap "Agree and start". When you ask a question, voar sends it, together with your recent chat on this iPhone and a short summary of your profile and logs, through voar's coach server (hosted by our cloud provider) to our AI partner, a service provider that processes your request only to write the answer, under contract not to train on it, and keeps it only briefly. The summary includes your sex, age, height, goal and activity level, whether Support mode is on, your calorie and macro targets, the foods and totals you logged today, workouts, water, your weekly averages, recent weigh-ins and Rhythm score, and steps and sleep you entered yourself. Support mode is on if you told voar you're pregnant or have a history of disordered eating, or if you turned it on yourself; voar sends only that it's on, so the coach stays gentle, never the reason. It never includes your name, progress or profile photos, body measurements, cycle or symptom data, or anything read from Apple Health. When Apple Health is on, the summary leaves out steps, sleep and the Rhythm score, which is partly built from them.</p>
-        <p><strong>Meal photos:</strong> if you send a meal photo to the coach, the photo (resized on your iPhone) and the same short plan summary are sent the same way, so our AI partner can estimate the foods and macros for you to confirm. The photo is used only for that request: voar's server doesn't store it, and the app doesn't keep it. Only the foods you choose to log are saved, on your iPhone.</p>
-        <p><strong>What voar remembers:</strong> the coach may keep short notes from your chats (for example, an upcoming race or foods you enjoy) so it can follow up. These notes are stored on your iPhone, sent along with your questions, and never include health conditions, diagnoses, medications, injuries, mental health, pregnancy, fertility, contraception, menopause, cycle, or GLP-1 drug information (the app and the server both filter these out). You can see and delete each note in the chat's ••• menu under "What voar remembers". Once a day, and after a weekly check-in, the coach may write a short note for your Today screen using the same summary.</p>
-        <p>voar's server does not store your messages. For the coach, it keeps a random ID created by the app, when you first used the coach, and how many questions were asked each day, to run the 7-day free trial and daily limits. If you choose to save your setup, it also keeps the basics described under "Your setup". Our AI partner processes the request only to write the answer, under contract not to train on it, and keeps it only briefly. Your chat history is stored on your iPhone. You can clear it or turn the coach off any time from the ••• menu in the chat.</p>
-        <p><strong>"Send feedback":</strong> if you send a note from Profile or the coach menu, voar sends your message, the screenshot you attach (if any), the app version and the app's random ID to voar's server, where it is stored so the founder can read it. Nothing else is attached. Profile → Delete all my data deletes your notes from voar's server. To have a single note deleted, email us with roughly when you sent it.</p>
-        <h2 id="health">Your setup (optional)</h2>
-        <p>If you tick "Save my setup" when you start voar, the app sends a few basics to voar's server: your age range (never your birth date), sex, main goal, activity level, wearable brand if you added one, how you heard about voar if you answered, the app version, and the country from your iPhone's region setting. They're stored with the app's random ID, not your name, email or Apple ID.</p>
-        <p>We use them only to personalise your coaching and to improve voar. We never sell them, use them for advertising, or use them to track you. Your name, weight, height, food logs, cycle data, Support mode and messages are never part of it.</p>
-        <p>The coach works the same whether or not you save your setup. To stop, turn off "Save my setup" in Profile, or use Profile → Delete all my data. Either one deletes your setup from voar's server, along with your coach question counts and feedback notes. Turning off coach data sharing in the chat turns this off too.</p>
+        <h2>Send feedback (optional)</h2>
+        <p>"Send feedback" is in Profile and in the chat's ••• menu. voar sends what you write, the kind of note you picked, a screenshot if you attach one, the app version and the app's random ID. It is stored on voar's server so the voar team can read it. Nothing else is attached.</p>
 
-        <h2>Health information disclaimer</h2>
-        <p>voar provides general wellness information based on established nutrition guidance and your own data. It is not a medical device and does not diagnose, treat or prevent any condition. Talk to a qualified healthcare professional before changing your diet or exercise, especially if you are pregnant, breastfeeding, have a medical condition, or have a history of disordered eating.</p>
+        <h2>Food search and barcodes</h2>
+        <p>When you search for a food or scan a barcode, the search words or barcode number go to <strong>Open Food Facts</strong>, a public food database, to bring back nutrition facts. No ID or profile detail is sent with it. Like any website, it sees your internet address when the app connects. See <a href="https://world.openfoodfacts.org/privacy">their privacy policy</a>.</p>
+
+        <h2>Camera, photos and microphone</h2>
+        <p>voar asks for the camera or your photo library only when you add a progress or profile photo, scan a barcode, send a meal photo to the coach, or attach a screenshot to feedback. Progress and profile photos are never uploaded. voar asks for the microphone and speech recognition only when you tap the orb to talk. Typing always works.</p>
+
+        <h2>Who helps us run voar</h2>
+        <p>These service providers work for us and handle data only to provide voar:</p>
+        <ul>
+            <li><strong>Our cloud hosting provider</strong> runs voar's coach server and database. It carries coach requests and stores the short list under "What voar's server keeps". Like any internet service, it sees your internet address when the app connects and keeps routine technical logs for a short time.</li>
+            <li><strong>Our AI service provider</strong> writes the coach's answers, Today notes and meal suggestions.</li>
+        </ul>
+        <p>You also reach two services directly, under their own privacy terms: Open Food Facts for food search, and Apple for speech recognition.</p>
+        <p>We do not sell your data. We do not use it for advertising. We do not track you across other apps or websites, and we do not share data with data brokers.</p>
+
+        <h2>What voar's server keeps, and for how long</h2>
+        <ul>
+            <li><strong>Coach:</strong> your random app ID, the date you first used the coach and your question counts.</li>
+            <li><strong>Setup, only if you ticked the box:</strong> the basics listed under "Save my setup".</li>
+            <li><strong>Feedback, only if you sent some:</strong> your notes and any screenshots.</li>
+        </ul>
+        <p>We keep these until you delete them in the app or ask us to. Coach messages, replies and meal photos are not stored on voar's server at all.</p>
 
         <h2>Your choices</h2>
         <ul>
-            <li><strong>See your data:</strong> everything voar stores is visible in the app.</li>
-            <li><strong>Delete your data:</strong> use Profile → Delete all my data, delete individual photos, or delete the app to remove everything on your iPhone. Delete all my data also deletes everything voar's server keeps for your app ID: your setup, question counts and feedback notes.</li>
-            <li><strong>Coach chat:</strong> in the chat, tap ••• to clear your chat, delete what your coach remembers, or turn off coach data sharing (this also removes the chat and the notes from your iPhone).</li>
-            <li><strong>Voice:</strong> you can turn off microphone or speech recognition for voar in iPhone Settings at any time; typing always works.</li>
+            <li><strong>See your data:</strong> everything on your iPhone is visible in the app.</li>
+            <li><strong>Delete everything:</strong> Profile → Delete all my data erases everything voar keeps on your iPhone. It also asks voar's server to delete what it keeps for your app ID: your setup, coach counts and feedback notes. Please be online when you tap it so the request reaches our server. Deleting the app also removes everything on your iPhone.</li>
+            <li><strong>Coach:</strong> in the chat, tap ••• to clear your chat, delete coach notes, or turn off voar's data sharing.</li>
+            <li><strong>Setup:</strong> turn off "Save my setup with voar" in Profile.</li>
+            <li><strong>Apple Health:</strong> turn it off in Profile or in the Health app.</li>
+            <li><strong>Voice:</strong> turn off the microphone or speech recognition for voar in iPhone Settings.</li>
+            <li><strong>By email:</strong> write to <a href="mailto:support@getvoar.com">support@getvoar.com</a> and we will help. voar has no accounts, so tell us roughly when you first used the coach or sent a note. That helps us find the right data.</li>
         </ul>
 
-        <h2>Age requirement</h2>
-        <p>voar is for adults aged 18 and over. We do not knowingly collect information from anyone under 18.</p>
+        <h2>Wellness, not medical care</h2>
+        <p>voar gives general wellness information from your own data. It is not a medical device and does not diagnose, treat or prevent any condition. Talk to a qualified healthcare professional before changing your diet or exercise, especially if you are pregnant, breastfeeding, have a medical condition, or have a history of disordered eating.</p>
+
+        <h2>Adults only</h2>
+        <p>voar is for adults aged 18 and over. We do not knowingly collect information from anyone under 18. If you believe someone under 18 has used voar, email us and we will delete what we hold.</p>
 
         <h2>Security</h2>
-        <p>Your data stays in voar's private storage on your device, protected by iOS. Requests to Open Food Facts and the voar Coach use encrypted HTTPS connections. voar has no accounts and keeps no copy of your logs, messages or meal photos on a server. The server keeps only what is listed in the summary above.</p>
+        <p>Your data sits in voar's private storage on your iPhone, protected by iOS. Everything voar sends travels over encrypted HTTPS connections. voar's database can be reached only by voar's own server, never by the app directly or the public.</p>
 
         <h2>Changes</h2>
-        <p>We will post any changes here and update the date above. Significant changes will also be shown in the app.</p>
+        <p>We will post changes here and update the date above. We will also show important changes in the app.</p>
 
         <h2>Contact</h2>
         <p>Questions about privacy: <a href="mailto:support@getvoar.com">support@getvoar.com</a></p>
+
+        <footer class="site-footer">
+            <nav aria-label="Footer">
+                <a href="/">voar home</a>
+                <a href="support.html">Support</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="health-data.html">Health Data Policy</a>
+            </nav>
+            <p>&copy; 2026 voar</p>
+        </footer>
 
     </div>
 </body>
