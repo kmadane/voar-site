@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try voar early</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0F1E3D">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Manrope';src:url('fonts/manrope.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
+:root{
+  --ground:#0F1E3D;--surface:#17284E;--surface-2:#1E3260;--line:rgba(191,217,242,.13);
+  --ink:#F7F9FC;--ink-2:#B8C8DE;--ink-3:#90A3C1;--action:#FF7A59;--on-action:#0F1E3D;--voice:#FFB199;--good:#9FD3B5;
+  --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{background:var(--ground)}
+body{font-family:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+a{color:var(--voice)}
+:focus-visible{outline:3px solid var(--voice);outline-offset:3px;border-radius:8px}
+
+/* The wave: a slim luminous band, the one place that glows */
+.wave{position:relative;height:120px;overflow:hidden;flex:0 0 auto}
+.wave svg{position:absolute;left:50%;top:0;width:1400px;height:120px;transform:translateX(-50%)}
+.wave .ghost{fill:none;stroke:rgba(191,217,242,.16);stroke-width:1.2}
+.wave .bloom{fill:none;stroke:url(#wg);stroke-width:9;opacity:.55;filter:url(#blur)}
+.wave .core{fill:none;stroke:url(#wg);stroke-width:2.4;stroke-linecap:round}
+.wave .core-hi{fill:none;stroke:#FFF4EC;stroke-width:.9;opacity:.85}
+.pulse{offset-path:path("M0 70 C 120 30, 240 30, 360 66 S 600 104, 720 64 S 960 22, 1080 60 S 1320 96, 1400 70");animation:travel 9s linear infinite}
+@keyframes travel{from{offset-distance:0%}to{offset-distance:100%}}
+
+main{flex:1 0 auto;width:100%;max-width:520px;margin:0 auto;padding:8px 24px 48px}
+.mark{font-weight:800;font-size:22px;letter-spacing:-.5px;color:var(--ink);text-decoration:none;display:inline-block;margin-bottom:32px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,8vw,44px);line-height:1.08;letter-spacing:-.02em;margin-bottom:16px}
+.lede{color:var(--ink-2);font-size:17px;margin-bottom:32px}
+.card{background:linear-gradient(180deg,var(--surface),rgba(23,40,78,.6));border:1px solid var(--line);border-radius:24px;padding:24px}
+.field{margin-bottom:24px}
+label.l{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+label.l small{display:block;font-weight:600;color:var(--ink-3);font-size:13px;line-height:1.4;margin-top:2px}
+input[type=text],input[type=email]{width:100%;height:52px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:17px;padding:0 16px;transition:border-color .2s ease}
+input::placeholder{color:var(--ink-3);opacity:1}
+input[type=text]:focus,input[type=email]:focus{outline:none;border-color:rgba(255,177,153,.7)}
+input[aria-invalid=true]{border-color:#FFB199}
+.err{display:none;color:var(--voice);font-size:14px;margin-top:8px}
+.err.show{display:block}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;margin-bottom:24px;font-size:15px;color:var(--ink-2);min-height:48px}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:0 0 24px;height:24px;border-radius:8px;border:1.5px solid rgba(191,217,242,.45);display:grid;place-items:center;margin-top:1px;transition:background .15s ease,border-color .15s ease}
+.box svg{width:14px;height:14px;opacity:0;transition:opacity .15s ease}
+.check input:checked + .box{background:var(--ink);border-color:var(--ink)}
+.check input:checked + .box svg{opacity:1}
+.check input:focus-visible + .box{outline:3px solid var(--voice);outline-offset:3px}
+.btn{width:100%;height:56px;border:0;border-radius:999px;background:var(--action);color:var(--on-action);font:inherit;font-weight:800;font-size:17px;cursor:pointer;transition:transform .15s ease,opacity .2s ease}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:default}
+.fine{color:var(--ink-3);font-size:13.5px;margin-top:16px;line-height:1.55}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.steps{list-style:none;margin-top:32px;display:grid;gap:16px}
+.steps li{display:flex;gap:16px;align-items:flex-start;color:var(--ink-2);font-size:15px}
+.steps b{color:var(--ink)}
+.n{flex:0 0 28px;height:28px;border-radius:50%;border:1px solid rgba(255,177,153,.45);color:var(--voice);display:grid;place-items:center;font-size:13px;font-weight:800}
+.done{display:none;text-align:left}
+.done.show{display:block}
+.done h2{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.12;margin-bottom:16px}
+.done p{color:var(--ink-2);margin-bottom:16px}
+.sign{font-family:var(--serif);color:var(--voice);font-size:18px}
+footer{flex:0 0 auto;text-align:center;color:var(--ink-3);font-size:13px;padding:24px}
+footer a{color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="wave" aria-hidden="true">
+  <svg viewBox="0 0 1400 120" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="wg" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#BFD9F2" stop-opacity=".2"/>
+        <stop offset=".35" stop-color="#BFD9F2"/>
+        <stop offset=".7" stop-color="#FFC2A6"/>
+        <stop offset="1" stop-color="#FF7A59" stop-opacity=".35"/>
+      </linearGradient>
+      <filter id="blur" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+      <radialGradient id="pg"><stop offset="0" stop-color="#FFF4EC"/><stop offset=".4" stop-color="#FFC2A6" stop-opacity=".7"/><stop offset="1" stop-color="#FFC2A6" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path class="ghost" d="M0 80 C 140 44, 260 50, 380 78 S 620 108, 740 74 S 980 36, 1100 70 S 1320 100, 1400 82"/>
+    <path class="ghost" d="M0 58 C 110 26, 230 22, 350 54 S 590 96, 700 56 S 940 12, 1060 48 S 1310 90, 1400 60" opacity=".6"/>
+    <path class="bloom" d="M0 70 C 120 30, 240 30, 360 66 S 600 104, 720 64 S 960 22, 1080 60 S 1320 96, 1400 70"/>
+    <path class="core" d="M0 70 C 120 30, 240 30, 360 66 S 600 104, 720 64 S 960 22, 1080 60 S 1320 96, 1400 70"/>
+    <path class="core-hi" d="M0 70 C 120 30, 240 30, 360 66 S 600 104, 720 64 S 960 22, 1080 60 S 1320 96, 1400 70"/>
+    <circle class="pulse" r="14" fill="url(#pg)"/>
+  </svg>
+</div>
+
+<main>
+  <a class="mark" href="/">voar</a>
+
+  <div id="intro">
+    <h1>Be one of the first to try voar.</h1>
+    <p class="lede">I'm inviting a few people to use voar before it reaches the App Store, and to tell me honestly what lifts them and what could be better. Leave your name and email and I'll send you an invite.</p>
+  </div>
+
+  <form id="f" class="card" novalidate>
+    <div class="field">
+      <label class="l" for="first">First name</label>
+      <input id="first" name="first_name" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required aria-describedby="first-err">
+      <div class="err" id="first-err" role="alert">Add your first name so I know who you are.</div>
+    </div>
+    <div class="field">
+      <label class="l" for="email">Email <small>the one you use for your Apple Account works best</small></label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="email-err">
+      <div class="err" id="email-err" role="alert">That email doesn't look complete yet.</div>
+    </div>
+    <div class="field">
+      <label class="l" for="want">What do you want from a coach? <small>optional, please leave out health conditions or medicines</small></label>
+      <input id="want" name="want" type="text" maxlength="300" placeholder="More energy, a plan I can keep, feeling strong…">
+    </div>
+    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <label class="check" for="consent">
+      <input id="consent" name="consent" type="checkbox">
+      <span class="box"><svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.4 5.6 10.3 11.5 3.8" stroke="#0F1E3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>voar may email me about testing</span>
+    </label>
+    <button class="btn" id="go" type="submit">Send my invite</button>
+    <div class="err" id="form-err" role="alert"></div>
+    <p class="fine">By sending this, you confirm you're 18 or older and have an iPhone. Your invite comes from Apple's TestFlight, so we share your name and email with Apple to send it. Ticking the box is up to you; you'll get your invite either way. <a href="/privacy.html#testers">How we handle your details</a>, and how to have them deleted.</p>
+  </form>
+
+  <ol class="steps" id="steps" aria-label="What happens next">
+    <li><span class="n">1</span><span><b>Your invite arrives</b> from TestFlight, Apple's app for trying apps before they launch, usually within a few days.</span></li>
+    <li><span class="n">2</span><span><b>Install TestFlight</b> from the App Store, then tap the link in the invite to get voar.</span></li>
+    <li><span class="n">3</span><span><b>Use it for a week</b> and send me a note from inside voar: what you loved, what you'd change.</span></li>
+  </ol>
+
+  <section class="done" id="done" aria-live="polite" tabindex="-1">
+    <h2 id="done-h">You're in.</h2>
+    <p>Watch for an email from TestFlight in the next few days. It may land in Promotions or Spam, so have a quick look there too.</p>
+    <p>Thank you for helping shape voar. It means a lot.</p>
+    <p class="sign">Krishna, founder of voar</p>
+  </section>
+</main>
+
+<footer><a href="/">getvoar.com</a> · <a href="/privacy.html#testers">Privacy</a> · <a href="/support.html">Support</a></footer>
+
+<script>
+(function(){
+  var URL_ = 'https://qdermlybkhylybflazso.supabase.co/functions/v1/testers';
+  var EMAIL = /^[^\s@<>()\[\],;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\.[A-Za-z]{2,24}$/;
+  var t0 = Date.now();
+  var f = document.getElementById('f'), go = document.getElementById('go');
+  var first = document.getElementById('first'), email = document.getElementById('email');
+  var formErr = document.getElementById('form-err');
+  function mark(el, bad){ el.setAttribute('aria-invalid', bad ? 'true' : 'false'); document.getElementById(el.id + '-err').classList.toggle('show', bad); }
+  [first, email].forEach(function(el){ el.addEventListener('input', function(){ if (el.getAttribute('aria-invalid') === 'true') mark(el, false); }); });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    formErr.classList.remove('show');
+    var name = first.value.trim(), mail = email.value.trim();
+    var badName = !name, badMail = !EMAIL.test(mail);
+    mark(first, badName); mark(email, badMail);
+    if (badName) { first.focus(); return; }
+    if (badMail) { email.focus(); return; }
+    go.disabled = true; go.textContent = 'Sending…';
+    fetch(URL_, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+      first_name: name, email: mail, want: document.getElementById('want').value.trim(),
+      consent: document.getElementById('consent').checked, website: document.getElementById('website').value, t: Date.now() - t0
+    }) }).then(function(r){ return r.json().catch(function(){ return { ok: false }; }).then(function(j){ return { s: r.status, j: j }; }); })
+    .then(function(res){
+      if (res.j && res.j.ok) {
+        document.getElementById('done-h').textContent = "You're in, " + name.split(' ')[0] + '.';
+        f.style.display = 'none'; document.getElementById('intro').style.display = 'none'; document.getElementById('steps').style.display = 'none';
+        var d = document.getElementById('done'); d.classList.add('show'); d.focus(); window.scrollTo(0, 0);
+        return;
+      }
+      var msg = res.s === 429 ? 'Lots of tries from here. Give it an hour and try again.'
+        : res.j && res.j.error === 'email' ? "That email doesn't look complete yet."
+        : 'Something went sideways on our side. Try again in a moment, or write to hello@getvoar.com.';
+      formErr.textContent = msg; formErr.classList.add('show');
+      go.disabled = false; go.textContent = 'Send my invite';
+    }).catch(function(){
+      formErr.textContent = "Couldn't reach voar. Check your connection and try again."; formErr.classList.add('show');
+      go.disabled = false; go.textContent = 'Send my invite';
+    });
+  });
+})();
+</script>
+</body>
+</html>
