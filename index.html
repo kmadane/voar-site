@@ -160,6 +160,24 @@ footer a:hover{color:var(--cloud);text-decoration:underline}
   .pillars{grid-template-columns:1fr}
   .cta .btn{width:100%;justify-content:center}
 }
+/* Launch list */
+.join{margin-top:34px;padding:24px;border-radius:var(--radius);background:linear-gradient(180deg,rgba(30,53,97,.7),rgba(22,41,79,.45));border:1px solid rgba(255,194,166,.22)}
+.join label.lead{display:block;font-weight:700;font-size:18px;letter-spacing:-.01em;margin-bottom:14px}
+.join label.lead span{color:var(--peach)}
+.join .row{display:flex;gap:10px}
+.join input[type=email]{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--cloud);background:rgba(15,30,61,.7);border:1px solid rgba(191,217,242,.25);border-radius:999px;padding:13px 20px}
+.join input[type=email]::placeholder{color:#7D90AE}
+.join input[type=email]:focus{outline:none;border-color:var(--peach);box-shadow:0 0 0 3px rgba(255,194,166,.25)}
+.join button{font:inherit;cursor:pointer;border:0}
+.join button[disabled]{opacity:.7;cursor:default;transform:none}
+.join .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.join .fine-print{margin-top:12px;font-size:13px;color:#8FA2C0;line-height:1.5}
+.join .fine-print a{color:var(--mist)}
+.join .msg{margin-top:10px;font-size:15px;font-weight:600;min-height:0}
+.join .msg.ok{color:var(--peach)}
+.join .msg.err{color:#FFB3A0}
+@media (max-width:520px){.join .row{flex-direction:column}.join .btn{justify-content:center}}
+
 </style>
 </head>
 <body>
@@ -196,6 +214,16 @@ footer a:hover{color:var(--cloud);text-decoration:underline}
           <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
         <p class="note">For iPhone. No account needed.</p>
+        <form class="join" id="join" data-src="getvoar.com/home" novalidate>
+          <label class="lead" for="join-email">Stay close to voar. <span>New features, and Android when it’s ready.</span></label>
+          <div class="row">
+            <input id="join-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" aria-describedby="join-fine join-msg">
+            <button class="btn btn-primary" type="submit">Keep me posted</button>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="join-website">Leave this empty</label><input id="join-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="fine-print" id="join-fine">We'll email you voar news. Unsubscribe anytime, and we never sell your email. For adults 18+. <a href="/privacy.html#emails">Privacy policy</a></p>
+          <p class="msg" id="join-msg" role="status" aria-live="polite"></p>
+        </form>
       </div>
       <div class="visual">
         <div class="orb-behind" aria-hidden="true"></div>
@@ -334,5 +362,30 @@ footer a:hover{color:var(--cloud);text-decoration:underline}
     <p class="fine">voar is for general wellness and fitness. It doesn't diagnose or treat any condition and isn't a substitute for advice from a doctor or dietitian. © 2026 voar. App Store is a service mark of Apple Inc.</p>
   </div>
 </footer>
+<script>
+(function(){
+  var ENDPOINT='https://qdermlybkhylybflazso.supabase.co/functions/v1/launch-list';
+  var f=document.getElementById('join'); if(!f) return;
+  var start=Date.now(), email=f.querySelector('#join-email'), btn=f.querySelector('button'), msg=f.querySelector('#join-msg');
+  function say(t,ok){msg.textContent=t;msg.className='msg '+(ok?'ok':'err');}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){say('Please check your email address.',false);email.focus();return;}
+    btn.disabled=true;btn.textContent='Saving…';msg.textContent='';
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:v,source:f.getAttribute('data-src')||'getvoar.com',website:f.querySelector('#join-website').value,t:Date.now()-start})})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {s:r.status,d:d};});})
+    .then(function(x){
+      if(x.d&&x.d.ok){f.querySelector('.row').hidden=true;say("You're in. We'll keep you posted.",true);return;}
+      btn.disabled=false;btn.textContent='Keep me posted';
+      if(x.d&&x.d.error==='email'){say('Please check your email address.',false);}
+      else if(x.s===429){say('Thanks! Give it a little while, then try again.',false);}
+      else{say("We couldn't save that just now. Please try again in a moment.",false);}
+    })
+    .catch(function(){btn.disabled=false;btn.textContent='Keep me posted';say("We couldn't reach voar just now. Please try again in a moment.",false);});
+  });
+})();
+</script>
 </body>
 </html>
