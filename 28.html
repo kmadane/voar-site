@@ -64,7 +64,7 @@ body{display:block!important}.w28,.w28 .join,.w28 .l,.w28 ol{box-sizing:border-b
       body:JSON.stringify({email:v,source:f.getAttribute('data-src')||'getvoar.com',website:f.querySelector('#join-website').value,t:Date.now()-start})})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {s:r.status,d:d};});})
     .then(function(x){
-      if(x.d&&x.d.ok){f.querySelector('.row').hidden=true;say(document.documentElement.className.indexOf('droid')>0?"Thank you! We’ll tell you as soon as Android is ready.":"You’re in! Get voar from the App Store, and we start January 4.",true);return;}
+      if(x.d&&x.d.ok){f.querySelector('.row').hidden=true;if(x.d.full){var l=f.querySelector('.lead'),s=document.querySelector('.s.ios'),k=s&&s.querySelector('a');if(l)l.textContent='voar 28 is full.';if(k){s.textContent='For adults 18+ with an iPhone or iPad. Don’t have voar yet? ';s.appendChild(k);}say('The first 50 spots are full. If you already saved yours, it’s still yours. If not, we’ve saved your email and we’ll tell you about the next one.',true);return;}say(document.documentElement.className.indexOf('droid')>0?"Thank you! We’ll tell you as soon as Android is ready.":"You’re in! Get voar from the App Store, and we start January 4.",true);return;}
       btn.disabled=false;btn.textContent='I’m in';
       if(x.d&&x.d.error==='email'){say('Please check your email address.',false);}
       else if(x.s===429){say('Thanks! Give it a little while, then try again.',false);}
