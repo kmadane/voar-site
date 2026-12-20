@@ -23,6 +23,7 @@ var T={'meta-two-bodies':['Same weight. Two different bodies.','voar estimates h
 'meta-group-chat':['Meet the coach for all of you.','Food, training and sleep, brought together into one next step a day.']};
 var t=T[s]||(s?['Your personal body coach.','Food, training and sleep, brought together into one next step a day.']:null);
 if(t){h.textContent=t[0];p.textContent=t[1];if(t[2]){var i=new Image();i.src=t[2];i.alt='Two different plates of food';i.className='pl';h.parentNode.insertBefore(i,h);}}
+window.voarStore='https://apps.apple.com/app/apple-store/id6759077954?pt=128541727&ct='+(s||'go-page').slice(0,30)+'&mt=8';document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('a.b');if(b)b.href=window.voarStore;});
 if(/Android/i.test(u)){document.documentElement.className+=' droid';h.textContent='voar is coming to Android.';p.textContent='Your personal body coach: food, training and sleep, brought together into one next step a day.';}
 })();
 </script>
@@ -38,7 +39,7 @@ if(/Android/i.test(u)){document.documentElement.className+=' droid';h.textConten
           <p class="fine-print" id="join-fine">We'll email you voar news. Unsubscribe anytime, and we never sell your email. For adults 18+. <a href="/privacy.html#emails">Privacy policy</a></p>
           <p class="msg" id="join-msg" role="status" aria-live="polite"></p>
         </form></main>
-<script>if(/iPhone/.test(navigator.userAgent)&&!/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent))setTimeout(function(){location.href='https://apps.apple.com/app/id6759077954'},600)</script>
+<script>if(/iPhone/.test(navigator.userAgent)&&!/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent))setTimeout(function(){location.href=window.voarStore||'https://apps.apple.com/app/id6759077954'},600)</script>
 <script>
 (function(){
   var ENDPOINT='https://qdermlybkhylybflazso.supabase.co/functions/v1/launch-list';
