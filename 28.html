@@ -21,12 +21,16 @@ main,.w28{display:block;max-width:560px;margin:0 auto;padding:56px 24px 64px;tex
 .w28 .join{max-width:420px}
 .w28 .s{display:block;margin-top:34px;font-size:15px;color:#BFD9F2}
 .w28 .s a{color:#F7F9FC}
-</style></head>
+.w28 .l .w{display:block;color:#F7F9FC;font-weight:700;margin-bottom:12px}
+.w28 .and{display:none}.droid .w28 .and{display:block;border:1px solid rgba(255,194,166,.45);border-radius:16px;padding:14px 16px;margin:0 auto 22px;max-width:420px;color:#FFC2A6;font-size:16px;line-height:1.4;font-weight:600}.droid .ios{display:none}
+</style><meta property="og:title" content="voar 28: four weeks, your real life, one coach"><meta property="og:description" content="Join the first 50 people. January 4 to 31, free, on iPhone."><meta property="og:image" content="https://getvoar.com/img/voar-28.jpg"><meta property="og:url" content="https://getvoar.com/28"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+</head>
 <body>
 <div class="w28">
-<p class="k">January 4 to 31</p>
+<p class="k">January 4 to 31 <span id="dv">· iPhone and iPad</span></p>
 <h1>voar <b>28</b></h1>
-<p class="l">Four weeks. Your real life. One coach. Be one of the first 50 people to find their rhythm together.</p>
+<p class="l"><b class="w">voar is a personal coach app for iPhone: your food, training and sleep, and one next step a day.</b>Four weeks with it, in your real life. Be one of the first 50 people to find their rhythm together.</p>
+<p class="and">On Android? We’re working on it now. Leave your email and we’ll tell you as soon as you can join.</p>
 <ol>
 <li><b>Use voar through your normal week</b>Your food, your training, your sleep. Busy days count too.</li>
 <li><b>Check in once a week</b>See how your week went, and what comes next.</li>
@@ -42,7 +46,7 @@ main,.w28{display:block;max-width:560px;margin:0 auto;padding:56px 24px 64px;tex
           <p class="fine-print" id="join-fine">We'll email you about voar 28 and voar news. Unsubscribe anytime, and we never sell your email. For adults 18+. <a href="/privacy.html#emails">Privacy policy</a></p>
           <p class="msg" id="join-msg" role="status" aria-live="polite"></p>
         </form>
-<span class="s">Joining is free, and so is everything in voar for you through January 31. For adults 18+ with an iPhone or iPad. Don’t have voar yet? <a href="https://apps.apple.com/app/apple-store/id6759077954?pt=128541727&amp;ct=voar-28&amp;mt=8">Get it on the App Store</a></span>
+<span class="s ios">Joining is free, and so is everything in voar for you through January 31. After that, nothing is charged unless you choose voar Pro. For adults 18+ with an iPhone or iPad. Don’t have voar yet? <a href="https://apps.apple.com/app/apple-store/id6759077954?pt=128541727&amp;ct=voar-28&amp;mt=8">Get it on the App Store</a></span>
 </div>
 <script>
 (function(){
@@ -59,7 +63,7 @@ main,.w28{display:block;max-width:560px;margin:0 auto;padding:56px 24px 64px;tex
       body:JSON.stringify({email:v,source:f.getAttribute('data-src')||'getvoar.com',website:f.querySelector('#join-website').value,t:Date.now()-start})})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {s:r.status,d:d};});})
     .then(function(x){
-      if(x.d&&x.d.ok){f.querySelector('.row').hidden=true;say("You're in! See you January 4.",true);return;}
+      if(x.d&&x.d.ok){f.querySelector('.row').hidden=true;say(document.documentElement.className.indexOf('droid')>0?"Thank you! We’ll tell you as soon as Android is ready.":"You’re in! Get voar from the App Store, and we start January 4.",true);return;}
       btn.disabled=false;btn.textContent='I’m in';
       if(x.d&&x.d.error==='email'){say('Please check your email address.',false);}
       else if(x.s===429){say('Thanks! Give it a little while, then try again.',false);}
@@ -69,5 +73,6 @@ main,.w28{display:block;max-width:560px;margin:0 auto;padding:56px 24px 64px;tex
   });
 })();
 </script>
+<script>if(/Android/i.test(navigator.userAgent)){document.documentElement.className+=' droid';document.getElementById('dv').textContent='';var f=document.getElementById('join');if(f){f.setAttribute('data-src','getvoar.com/28-android');var l=f.querySelector('.lead');if(l)l.innerHTML='Tell me when Android is ready.';f.querySelector('button').textContent='Keep me posted';}}</script>
 </body>
 </html>
