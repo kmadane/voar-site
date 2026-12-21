@@ -11,7 +11,7 @@
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Manrope';src:url('fonts/manrope.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
-:root{--navy:#0F1E3D;--navy-2:#16294F;--dawn:#BFD9F2;--peach:#FFC2A6;--coral:#FF7A59;--cloud:#F7F9FC;--mist:#A9BAD3;--max:860px}
+:root{--navy:#101F3E;--navy-2:#17284E;--dawn:#BFD9F2;--peach:#B8C8DE;--coral:#4062AB;--cloud:#F7F9FC;--mist:#A9BAD3;--max:860px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--navy);color:var(--cloud);line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
@@ -24,8 +24,8 @@ header.nav{border-bottom:1px solid rgba(191,217,242,.08)}
 .btn:focus-visible,a:focus-visible{outline:2px solid var(--dawn);outline-offset:3px}
 main.wrap{padding:72px 24px 40px}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--peach)}
-h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-1.4px;font-weight:800;margin:14px 0 18px}
-h1 em{font-style:normal;background:linear-gradient(100deg,#BFD9F2 0%,#FFC2A6 52%,#FF7A59 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-style:italic;font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-1px;font-weight:500;margin:14px 0 18px}
+h1 em{font-style:italic;color:#B8C8DE}
 .lede{font-size:19px;color:var(--dawn);max-width:640px}
 section{padding:44px 0;border-top:1px solid rgba(191,217,242,.1);margin-top:44px}
 h2{font-size:24px;letter-spacing:-.4px;margin-bottom:16px}
@@ -33,14 +33,14 @@ p{margin-bottom:14px;color:#DCE6F3}
 dl{display:grid;grid-template-columns:150px 1fr;gap:10px 20px}
 dt{color:var(--mist);font-weight:600}
 dd{color:var(--cloud)}
-blockquote{font-size:21px;line-height:1.5;color:var(--cloud);border-left:3px solid var(--coral);padding-left:20px;margin:22px 0}
+blockquote{font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-style:italic;font-size:22px;line-height:1.5;color:var(--cloud);border-left:3px solid var(--coral);padding-left:20px;margin:22px 0}
 blockquote cite{display:block;font-size:15px;color:var(--mist);font-style:normal;margin-top:10px}
 .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
 .shots a{border-radius:16px;overflow:hidden;border:1px solid rgba(191,217,242,.14)}
 .icon-row{display:flex;align-items:center;gap:18px;margin-bottom:22px}
 .icon-row img{width:84px;height:84px;border-radius:19px}
 .note{font-size:14px;color:var(--mist)}
-.contact a{color:var(--peach);font-weight:700}
+.contact a{color:#F7F9FC;font-weight:700}
 footer{border-top:1px solid rgba(191,217,242,.1);padding:36px 0 52px;font-size:14px;color:var(--mist);margin-top:30px}
 footer nav{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:14px}
 footer a{color:var(--mist);text-decoration:none}
@@ -49,11 +49,10 @@ footer a:hover{color:var(--cloud);text-decoration:underline}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="wm" viewBox="0 -14 374.5 124"><g fill="none" stroke="currentColor"><path d="M13.13 2.23 L45.00 70.31 L76.87 -3.77" stroke-width="22.26"/><path d="M100.19 50.00 A39.81 39.81 0 1 0 179.81 50.00 A39.81 39.81 0 1 0 100.19 50.00" stroke-width="20.37"/><path d="M209.19 50.00 A39.81 39.81 0 1 0 288.81 50.00 A39.81 39.81 0 1 0 209.19 50.00" stroke-width="20.37"/><path d="M288.50 0.00 L288.50 100.00" stroke-width="21"/><path d="M318.50 100.00 L318.50 16.50" stroke-width="21"/><path d="M318.50 52.00 C 318.50 20.00 334.50 10.50 364.50 10.50" stroke-width="21"/></g></symbol></defs></svg>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="voar home">
-      <svg width="28" height="18" viewBox="0 0 64 40" fill="none" aria-hidden="true"><path d="M4 10 C 14 12, 24 22, 30 34 C 38 20, 48 9, 60 4" stroke="#FF7A59" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>voar
-    </a>
+    <a class="brand" href="/" aria-label="voar home"><svg viewBox="0 -14 374.5 124" width="66" height="22" aria-hidden="true"><use href="#wm"/></svg></a>
     <a class="btn" href="https://apps.apple.com/app/apple-store/id6759077954?pt=128541727&ct=press&mt=8">Get voar</a>
   </div>
 </header>
@@ -98,10 +97,10 @@ footer a:hover{color:var(--cloud);text-decoration:underline}
       <p class="note" style="margin:0">App icon and screens. Select any image to open it full size. Free to use in coverage of voar.</p>
     </div>
     <div class="shots">
-      <a href="img/today.jpg"><img src="img/today.jpg" alt="voar Today screen" loading="lazy"></a>
-      <a href="img/checkin.jpg"><img src="img/checkin.jpg" alt="voar weekly check-in screen" loading="lazy"></a>
-      <a href="img/review.jpg"><img src="img/review.jpg" alt="voar review screen" loading="lazy"></a>
-      <a href="img/breathe.jpg"><img src="img/breathe.jpg" alt="voar guided breathing screen" loading="lazy"></a>
+      <a href="img/app-today.jpg"><img src="img/app-today.jpg" alt="voar Today screen" loading="lazy"></a>
+      <a href="img/app-recipes.jpg"><img src="img/app-recipes.jpg" alt="voar Food tab with recipes" loading="lazy"></a>
+      <a href="img/app-plate.jpg"><img src="img/app-plate.jpg" alt="voar coach estimating a meal from a photo" loading="lazy"></a>
+      <a href="img/app-form.jpg"><img src="img/app-form.jpg" alt="voar workout form demo" loading="lazy"></a>
     </div>
   </section>
 
@@ -117,9 +116,10 @@ footer a:hover{color:var(--cloud);text-decoration:underline}
       <a href="/">Home</a>
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
+      <a href="health-data.html">Health Data Policy</a>
       <a href="mailto:hello@getvoar.com">hello@getvoar.com</a>
     </nav>
-    <p>voar is for general wellness and fitness. It doesn't diagnose or treat any condition and isn't a substitute for advice from a doctor or dietitian. voar is for adults 18 and over. © 2026 voar. App Store is a service mark of Apple Inc.</p>
+    <p>voar is for general wellness and fitness. It doesn't diagnose or treat any condition and isn't a substitute for advice from a doctor or dietitian. Food and calorie values are estimates. voar is for adults 18 and over. © 2026 voar. App Store is a service mark of Apple Inc.</p>
   </div>
 </footer>
 </body>
