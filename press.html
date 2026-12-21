@@ -35,6 +35,7 @@ dt{color:var(--mist);font-weight:600}
 dd{color:var(--cloud)}
 blockquote{font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-style:italic;font-size:22px;line-height:1.5;color:var(--cloud);border-left:3px solid var(--coral);padding-left:20px;margin:22px 0}
 blockquote cite{display:block;font-size:15px;color:var(--mist);font-style:normal;margin-top:10px}
+.founder-row{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:start}.founder-row img{border-radius:18px;border:1px solid rgba(191,217,242,.14)}@media (max-width:640px){.founder-row{grid-template-columns:1fr}.founder-row img{max-width:240px}}
 .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
 .shots a{border-radius:16px;overflow:hidden;border:1px solid rgba(191,217,242,.14)}
 .icon-row{display:flex;align-items:center;gap:18px;margin-bottom:22px}
@@ -86,7 +87,15 @@ footer a:hover{color:var(--cloud);text-decoration:underline}
 
   <section aria-labelledby="founder">
     <h2 id="founder">The founder</h2>
-    <p>Krishna Madane grew up in India and moved to the United States at 21. She is a computer engineer with a master's in data analytics, and built her career in New York City. She changed her own body as a teenager, on her own, and trained daily for years before a coach showed her what had been missing. She built voar so everyone can have that coach. She designs, builds and ships voar herself.</p>
+    <div class="founder-row">
+      <a href="img/krishna-madane.jpg"><img src="img/krishna-madane-480.jpg" width="480" height="600" alt="Krishna Madane, founder of voar" loading="lazy"></a>
+      <div>
+        <p>Krishna Madane grew up in India and moved to the United States at 21. She is a computer engineer with a master's in data analytics, and built her career in New York City.</p>
+        <p>She changed her own body as a teenager, on her own, and trained daily for years before a coach showed her what had been missing. She built voar so everyone can have that coach.</p>
+        <p>She works on voar full time, and designs, builds and ships it herself.</p>
+        <p class="note">Photo free to use in coverage of voar. Select it for the full size.</p>
+      </div>
+    </div>
     <blockquote>"I kept asking one thing: I work out so much, why doesn't it show? It took a coach to show me. Everybody deserves a coach who reads them. So I built one."<cite>Krishna Madane, founder of voar</cite></blockquote>
   </section>
 
